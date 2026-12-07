@@ -2,6 +2,7 @@ import math
 
 from cereal import log
 from openpilot.selfdrive.controls.lib.latcontrol import LatControl
+from openpilot.selfdrive.controls.lib.lane_center_assist import LaneCenterAssist  # lane-center assist
 
 # TODO This is speed dependent
 STEER_ANGLE_SATURATION_THRESHOLD = 2.5  # Degrees
@@ -12,9 +13,13 @@ class LatControlAngle(LatControl):
     super().__init__(CP, CP_SP, CI, dt)
     self.sat_check_min_speed = 5.
     self.use_steer_limited_by_safety = CP.brand in ("tesla", "hyundai")
+    self.lca = LaneCenterAssist(dt)  # lane-center assist (inactive unless /data/lane_center_assist.json enables it)
 
   def update(self, active, CS, VM, params, steer_limited_by_safety, desired_curvature, calibrated_pose, curvature_limited, lat_delay):
     angle_log = log.ControlsState.LateralAngleState.new_message()
+
+    # lane-center assist: small lane-line based curvature correction (0.0 unless mode == "on")
+    desired_curvature = desired_curvature + self.lca.update(active, CS)
 
     if not active:
       angle_log.active = False
