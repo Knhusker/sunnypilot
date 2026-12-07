@@ -1,8 +1,8 @@
 Build code for 2026 Palisade SEL Premium with HDA1 on a Comma 3x.
 
-The 2026 Palisade with HDA1 is not formally supported on Openpilot or Sunnypilot.  The code has been modified using a fork from "kamdeva" that got a good start, but more work was needed for the Palisade Hybrid SEL. If your car has the same fingerprint, it will be detected automatically and should work.
+The 2026 Palisade with HDA1 is not formally supported on Openpilot or Sunnypilot.  With major help from Claude, this code has been modified using a fork from "kamdeva" that got a good start, but more work was needed for the Palisade Hybrid SEL. If your car has the same fingerprint, it will be detected automatically and should work.
 
-In addition to he basic support, this code reduces the effort to move the car within the lane, such as when a car in an adjacent lane is hugging the line, and minimizes the effort to start the lane change with the blinker when "nudge" has been selected.  There was a problem with abruptly ending steering on a slightly tight corner at higher speed, but that has been partially corrected.  Due to limitations in the HDA1 implementation, the car will drift toward the outside of the turn then a warning will be displayed to take control.  Pay attention in this situation and be ready to take over.  Hopefully HDA2 will be better! 
+In addition to the basic support, this code reduces the effort to move the car within the lane, such as when a car in an adjacent lane is hugging the line, and minimizes the effort to start the lane change with the blinker when "nudge" has been selected.  There was a problem with abruptly ending steering on a slightly tight corner at higher speed, but that has been partially corrected.  Due to limitations in the HDA1 implementation, the car will drift toward the outside of the turn then a warning will be displayed to take control.  Pay attention in this situation and be ready to take over.  
 
 The code is down-loaded from "github" to the Comma device (only 3x was tested) and then built locally.  The commands are provided below.  This will replace your current code, but if you want to go back to some other fork you can either force a system reset by tapping on the screen during power on, or going into the Software menu and uninstalling.
 
@@ -40,3 +40,4 @@ Do NOT enable "Use Lane Turn Desires".  After turning a corner, the calculated t
 
 The LKA or Lane Centering button will not work.  Press the Cruise control button to engage lane centering, and if cruise is not wanted press the toggle button or tap on the brake.  To disable lane centering, press the Cruise control button again.
 
+This code also now improves lane centering.  See lane_center_assist.md.
