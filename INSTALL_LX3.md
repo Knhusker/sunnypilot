@@ -61,10 +61,10 @@ After reboot, the comma device will run with the LX3-patched code. **Panda firmw
 3. **`opendbc_repo/opendbc/car/hyundai/carstate.py`** — Pre-register pt+cam parser messages and guard absent message accesses.  
    *LX3 doesn't have some messages that other Hyundai canfd platforms have (DOORS_SEATBELTS, BLINKERS, ADAS_CMD, HOD_FD). Without guards, carstate crashes on missing fields.*
 
-4. **`selfdrive/locationd/calibrationd.py`** — Send `valid=True` when `calStatus == calibrated`.  
+4. **`openpilot/selfdrive/locationd/calibrationd.py`** — Send `valid=True` when `calStatus == calibrated`.  
    *Workaround for `sm.all_checks()` failing in calibrationd due to msgq buffer overflow before the NUM_READERS fix landed. Kept for redundancy.*
 
-5. **`selfdrive/locationd/locationd.py`** — Use `sm.all_alive()` instead of `sm.all_checks()` for filter init.  
+5. **`openpilot/selfdrive/locationd/locationd.py`** — Use `sm.all_alive()` instead of `sm.all_checks()` for filter init.  
    *Same workaround as above for locationd.*
 
 ---

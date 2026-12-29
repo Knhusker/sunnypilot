@@ -12,8 +12,8 @@ is needed.
   previous `.log.1`. Only one backup is kept, so the total never exceeds about 4 MB. 2 MB is
   roughly 80 minutes of steering at the default interval. Set `"log_interval_s": 0` to turn
   logging off.
-- **Code:** `selfdrive/controls/lib/lane_center_assist.py`, called from
-  `selfdrive/controls/lib/latcontrol_angle.py` (angle-steering cars only)
+- **Code:** `openpilot/selfdrive/controls/lib/lane_center_assist.py`, called from
+  `openpilot/selfdrive/controls/lib/latcontrol_angle.py` (angle-steering cars only)
 
 The config file is kept in `/data`, outside the git checkout, so your settings survive updates and
 branch switches. The code files are part of the fork, so re-check them after an update.
